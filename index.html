@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Wunschzettel</title>
+<meta property="og:title" content="🎄 Dein Wunschzettel">
+<meta property="og:description" content="Such dir aus, was du dir zu Weihnachten wünschst.">
+<meta name="description" content="Such dir aus, was du dir zu Weihnachten wünschst.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and tender: a Christmas wish list for her to tick
+   IDEA a printed Christmas catalogue with gift tags you mark with a heart
+   PICTURE baubles hanging from the top edge of a berry-red band, then the list itself
+   COLOUR berry red band, white ground, pine green support, gold for chosen wishes
+   TYPE Young Serif titles + Figtree text
+   LAYOUT red band with baubles and title, sticky filter bar, card grid; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170d10);--ink:light-dark(#2a1418,#f6e9ea);--soft:light-dark(#7a5a60,#c9aeb3);--red:#b5132f;--red2:#8c0d23;--pine:light-dark(#0f5a3c,#5fc79a);--gold:#e2b13c;--card:light-dark(#fff,#21141a);--line:light-dark(#ecdadd,#3a2329);--chip:light-dark(#f8eef0,#2a1a20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(var(--red),var(--red2));color:#fff}
+.top svg{display:block;width:100%;height:clamp(120px,18vw,190px)}
+.head{max-width:1240px;margin:0 auto;padding:4px max(5vw,16px) clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Young Serif",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.head p{margin:8px 0 0;max-width:34em;color:#ffe3e7}
+.how{font-size:15px;color:#ffe3e7;max-width:22em}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar>div{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 15px Figtree,sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:light-dark(#fff,#0b2018)}
+.chip:focus-visible,.heart:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 120px}
+h2{font:400 28px/1.1 "Young Serif",Georgia,serif;margin:36px 0 14px;color:var(--red)}
+:root[data-theme=dark] h2{color:#ff8a9c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#ff8a9c}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px 14px 16px;transition:border-color .2s,background .2s}
+.item.on{border-color:var(--gold);background:light-dark(#fff8e6,#2b2213)}
+.item b{font-weight:700;line-height:1.3}
+.item small{grid-column:1;font-size:14px;color:var(--soft);line-height:1.4}
+.meta{grid-column:1;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;font-size:14px}
+.tier{white-space:nowrap;font-weight:600;color:var(--pine)}
+.meta a{color:var(--ink);text-underline-offset:3px}
+.heart{grid-column:2;grid-row:1/span 3;align-self:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;display:grid;place-items:center;padding:0}
+.heart svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2}
+.item.on .heart{background:var(--red);border-color:var(--red)}
+.item.on .heart svg{fill:#fff;stroke:#fff}
+@media(prefers-reduced-motion:no-preference){.item.on .heart svg{animation:pop .35s ease}}
+@keyframes pop{50%{transform:scale(1.3)}}
+.empty{color:var(--soft);padding:24px 0}
+.sum{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--pine);color:#fff;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px))}
+:root[data-theme=dark] .sum{background:#0f3d2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sum{background:#0f3d2a}}
+.sum>div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.sum strong{font-size:17px}
+.status{font-size:14px;color:#d9f2e6}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:700 15px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:#2a1a05}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff80}
+.panel{max-width:1240px;margin:0 auto}
+.panel[hidden]{display:none}
+.panel textarea{width:100%;margin-top:10px;min-height:120px;font:16px/1.4 Figtree,sans-serif;border-radius:10px;border:0;padding:10px;color:#2a1418;background:#fff}
+.note{font-size:14px;color:var(--soft);margin:24px 0 0}
+@media(max-width:600px){.how{display:none}h2{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg id="baubles" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="head">
+    <div>
+      <h1>Mein Wunschzettel</h1>
+      <p>85 Ideen in neun Kategorien, alles unter 200 €. Bei jeder Idee steht ein geschätzter Preis, und unten siehst du, wie viel deine Auswahl zusammen ungefähr kostet. Such dir aus, was dir gefällt.</p>
+    </div>
+    <div class="how">Tipp aufs Herz, um etwas auszuwählen. Wenn du fertig bist, schick ihm deine Auswahl unten per WhatsApp.</div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Filter">
+  <div>
+    <div class="row" id="cats"></div>
+    <div class="row" id="tiers"></div>
+  </div>
+</nav>
+
+<main>
+  <div id="list"></div>
+  <p class="note">Preise sind grobe Richtwerte. Die Links öffnen die passende Suche auf Amazon.de.</p>
+</main>
+
+<div class="sum">
+  <div>
+    <div><strong id="count">Noch nichts ausgewählt</strong><div id="status" class="status" aria-live="polite"></div></div>
+    <div class="btns">
+      <button class="btn ghost" id="only" type="button">Nur Auswahl zeigen</button>
+      <button class="btn ghost" id="copy" type="button">Kopieren</button>
+      <button class="btn" id="wa" type="button">Per WhatsApp schicken</button>
+    </div>
+  </div>
+  <div class="panel" id="panel" hidden>
+    <textarea id="out" readonly aria-label="Deine Auswahl als Text"></textarea>
+  </div>
+</div>
+
+<script>
+{
+const CATS={beauty:"Beauty & Pflege",schmuck:"Schmuck & Accessoires",mode:"Mode & Kuscheliges",home:"Zuhause & Deko",tech:"Tech & Gadgets",well:"Wellness & Selfcare",kreativ:"Bücher & Kreatives",genuss:"Küche & Genuss",erleben:"Erlebnisse zu zweit"};
+const TIERS={1:"unter 25 €",2:"25–75 €",3:"75–200 €"};
+// [Kategorie, Budget, Name, Notiz, Amazon-Suchbegriff (leer = kein Link)]
+const D=[
+["beauty",2,"Dior Lip Glow Oil","Glänzendes Lippenöl, pflegt und duftet","Dior Lip Glow Oil"],
+["beauty",2,"Rare Beauty Soft Pinch Blush","Flüssiges Rouge, ein Tropfen reicht","Rare Beauty Blush"],
+["beauty",2,"Sol de Janeiro Body Mist","Der Duft, den alle mögen","Sol de Janeiro Body Mist"],
+["beauty",1,"Laneige Lip Sleeping Mask","Lippenmaske für über Nacht","Laneige Lip Sleeping Mask"],
+["beauty",1,"Tangle Teezer","Bürste, die nicht ziept","Tangle Teezer"],
+["beauty",1,"Seiden-Kissenbezug","Gut für Haare und Haut","Seide Kissenbezug"],
+["beauty",1,"Gua-Sha- und Roller-Set","Rosenquarz fürs Gesicht","Gua Sha Set Rosenquarz"],
+["beauty",2,"Gel-Nagel-Set mit UV-Lampe","Maniküre für zu Hause","Gel Nagellack Set UV Lampe"],
+["beauty",2,"Schminkspiegel mit LED","Mit Licht und Vergrößerung","Schminkspiegel LED"],
+["beauty",2,"Glätteisen / Lockenstab","Keramik, schonend für die Haare","Glätteisen Keramik"],
+["beauty",3,"Parfum (z. B. YSL Libre, Lancôme La vie est belle)","Ihr Lieblingsduft in groß","Parfum Damen YSL Libre"],
+["beauty",1,"Hautpflege-Set (The Ordinary)","Seren für jeden Hauttyp","The Ordinary Set"],
+["schmuck",2,"Kette mit Initiale","Gold oder Silber, mit ihrem Buchstaben","Kette Initiale Damen"],
+["schmuck",2,"Silber-Ohrringe (Creolen)","Schlicht, passt immer","Creolen Silber 925"],
+["schmuck",2,"Armband mit Gravur","Mit Datum oder Namen","Armband Gravur Damen"],
+["schmuck",3,"Pandora-Armband mit Charm","Zum Weitersammeln","Pandora Armband"],
+["schmuck",3,"Armbanduhr (z. B. Daniel Wellington)","Elegant und zeitlos","Daniel Wellington Damen"],
+["schmuck",2,"Schmuckkästchen","Mit Spiegel und Fächern","Schmuckkästchen Damen"],
+["schmuck",1,"Haarklammern-Set","Große Claw Clips in schönen Farben","Haarklammer Claw Clip Set"],
+["schmuck",1,"Seiden-Scrunchies","Schonend für die Haare","Seide Scrunchies"],
+["schmuck",2,"Sonnenbrille","Für den nächsten Urlaub","Sonnenbrille Damen"],
+["schmuck",3,"Handtasche / Umhängetasche","Klein und alltagstauglich","Umhängetasche Damen klein"],
+["mode",3,"Gefütterte Boots / Hausschuhe (UGG-Stil)","Warme Füße im Winter","UGG Tasman"],
+["mode",2,"Oversize-Teddy-Hoodie","Zum Reinkuscheln","Teddy Hoodie Damen oversize"],
+["mode",2,"Satin-Pyjama-Set","Weich und hübsch","Satin Pyjama Damen"],
+["mode",1,"Kuschelsocken-Set","Flauschig, mehrere Paare","Kuschelsocken Damen Set"],
+["mode",2,"Weicher Schal","Groß genug zum Einwickeln","Schal Damen weich"],
+["mode",1,"Beanie mit Bommel","Warm und süß","Bommelmütze Damen"],
+["mode",1,"Touchscreen-Handschuhe","Handy bedienen bei Kälte","Touchscreen Handschuhe Damen"],
+["mode",2,"Flauschiger Bademantel","Nach dem Duschen","Bademantel Damen flauschig"],
+["mode",2,"Sport-Set (Leggings + Top)","Fürs Gym oder Yoga","Sport Set Damen Leggings"],
+["home",1,"Duftkerze","Winterlicher Duft, lange Brenndauer","Duftkerze Winter"],
+["home",2,"Sternenhimmel-Projektor","Galaxie an der Zimmerdecke","Sternenhimmel Projektor"],
+["home",2,"LEGO Blumenstrauß (Botanicals)","Blumen, die nie verwelken","LEGO Botanicals Blumenstrauß"],
+["home",2,"Kuscheldecke (Sherpa)","Für Filmabende","Sherpa Kuscheldecke"],
+["home",2,"Aroma-Diffuser","Mit Licht und ätherischen Ölen","Aroma Diffuser"],
+["home",1,"Mond-Lampe","Sanftes Nachtlicht","Mond Lampe 3D"],
+["home",2,"Pilz-Tischlampe","Warmes Licht, schönes Design","Pilz Tischlampe"],
+["home",3,"Digitaler Bilderrahmen","Eure Fotos, per App befüllt","digitaler Bilderrahmen WLAN"],
+["home",1,"Bilderrahmen-Collage","Für eure gemeinsamen Fotos","Bilderrahmen Collage"],
+["home",1,"Pflanze mit schönem Topf","Pflegeleicht, z. B. Monstera","Monstera Pflanze Topf"],
+["tech",2,"Instax Mini 12","Sofortbildkamera in Pastellfarben","Instax Mini 12"],
+["tech",1,"Instax-Filme (Doppelpack)","Nachschub für die Kamera","Instax Mini Film"],
+["tech",3,"AirPods 4","Kabellos, mit Ladecase","AirPods 4"],
+["tech",3,"Kindle Paperwhite","Lesen im Bett ohne Licht","Kindle Paperwhite"],
+["tech",2,"JBL Clip 5","Kleiner Lautsprecher zum Anklippen","JBL Clip 5"],
+["tech",2,"Schöne Handyhülle","Mit Muster oder Glitzer","Handyhülle Damen"],
+["tech",2,"3-in-1-Ladestation","Handy, Uhr und Kopfhörer","3 in 1 Ladestation"],
+["tech",1,"Apple AirTag","Nie mehr Schlüssel suchen","Apple AirTag"],
+["tech",3,"Fotodrucker (Instax Link / Canon Selphy)","Fotos vom Handy ausdrucken","Instax Mini Link"],
+["tech",3,"Beats Solo 4 / Kopfhörer","Kabellos, mit gutem Klang","Beats Solo 4"],
+["well",1,"Badebomben-Set","Für ein Schaumbad","Badebomben Set"],
+["well",2,"Nackenmassagegerät","Mit Wärme","Nackenmassagegerät Wärme"],
+["well",1,"Wärmekissen (Kirschkern)","Für kalte Abende","Kirschkernkissen"],
+["well",2,"Yogamatte","Rutschfest, schöne Farbe","Yogamatte"],
+["well",1,"Seiden-Schlafmaske","Besser schlafen","Seide Schlafmaske"],
+["well",2,"Stanley Quencher / Owala","Trinkbecher, der überall dabei ist","Stanley Quencher"],
+["well",3,"Spa-Gutschein","Massage oder Day Spa",""],
+["well",1,"Tee-Geschenkset","Viele Sorten zum Probieren","Tee Geschenkset"],
+["kreativ",1,"Roman (z. B. Colleen Hoover)","Zum Abtauchen","Colleen Hoover Buch"],
+["kreativ",1,"Malen nach Zahlen","Entspannt, sieht am Ende toll aus","Malen nach Zahlen Erwachsene"],
+["kreativ",1,"Diamond Painting","Glitzerbild zum Selbermachen","Diamond Painting Set"],
+["kreativ",1,"Tagebuch / Journal","Mit schönem Einband","Journal Notizbuch Damen"],
+["kreativ",1,"Scrapbook-Set","Für Fotos und Erinnerungen","Scrapbook Set Fotoalbum"],
+["kreativ",2,"Häkelset für Anfänger","Kleine Figuren häkeln","Häkelset Anfänger Amigurumi"],
+["kreativ",1,"Pärchen-Spiel","Fragen und Aufgaben für zu zweit","Spiel für Paare"],
+["kreativ",2,"Aquarell-Set","Farben, Pinsel und Papier","Aquarell Set"],
+["genuss",1,"Pralinen / Lindt-Box","Klassiker, der immer geht","Lindt Pralinen"],
+["genuss",2,"Matcha-Set","Mit Bambusbesen und Schale","Matcha Set"],
+["genuss",1,"Bubble-Tea-Set","Zum Selbermachen","Bubble Tea Set"],
+["genuss",2,"Herz-Waffeleisen","Waffeln zum Frühstück","Waffeleisen Herz"],
+["genuss",2,"Fondue-Set","Mit Käse oder Schokolade","Fondue Set Schokolade"],
+["genuss",1,"Schöne Tassen","Für Kaffee oder Kakao","Tassen Set Keramik"],
+["genuss",2,"Popcornmaschine","Für Filmabende","Popcornmaschine"],
+["genuss",2,"Backbuch + Backzubehör","Für Plätzchen und Kuchen","Backbuch Set"],
+["erleben",3,"Wellness-Tag zu zweit","Therme oder Spa",""],
+["erleben",2,"Töpferkurs","Eigene Tassen machen",""],
+["erleben",2,"Paint & Sip Abend","Malen mit einem Drink",""],
+["erleben",2,"Escape Room","Rätseln als Team",""],
+["erleben",1,"Kino-Date mit Popcorn","Ihr sucht den Film aus",""],
+["erleben",3,"Konzert-Ticket","Ihre Lieblingsband",""],
+["erleben",2,"Kochkurs","Zusammen etwas Neues lernen",""],
+["erleben",3,"Fotoshooting zu zweit","Schöne Bilder von euch",""],
+["erleben",2,"Picknick-Korb-Set","Für den Frühling","Picknickkorb Set 2 Personen"],
+["erleben",2,"Schlittschuhlaufen oder Weihnachtsmarkt","Ein Abend nur für euch",""]
+];
+// Geschätzte Preise in Euro, gleiche Reihenfolge wie D
+const P=[40,30,30,22,15,20,15,40,35,50,90,20, 30,30,35,120,150,30,12,15,40,80, 150,40,35,15,35,15,15,40,45, 20,30,50,35,30,20,40,100,20,22, 75,20,130,160,60,30,40,29,100,150, 15,45,15,30,15,45,120,20, 13,18,15,15,20,30,18,35, 15,35,20,35,40,20,40,35, 150,70,50,60,20,100,70,150,50,40];
+const euro=n=>n.toLocaleString("de-DE")+" €";
+const total=()=>[...picked].reduce((s,i)=>s+(P[i]||0),0);
+const KEY="wunschzettel-v1";
+let picked=new Set(),cat="all",tier="all",only=false;
+try{picked=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...picked]))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 5C19 15.5 12 20 12 20z"/></svg>';
+const chips=(el,obj,cur,attr)=>{el.innerHTML=[["all",attr==="c"?"Alle Kategorien":"Jedes Budget"],...Object.entries(obj)].map(([k,v])=>`<button type="button" class="chip" data-${attr}="${k}" aria-pressed="${k==cur}">${esc(v)}</button>`).join("")};
+const draw=()=>{
+  chips(document.getElementById("cats"),CATS,cat,"c");
+  chips(document.getElementById("tiers"),TIERS,tier,"t");
+  const vis=D.map((d,i)=>({d,i})).filter(({d,i})=>(cat=="all"||d[0]==cat)&&(tier=="all"||(P[i]<25?1:P[i]<=75?2:3)==tier)&&(!only||picked.has(i)));
+  const html=Object.keys(CATS).map(c=>{
+    const rows=vis.filter(v=>v.d[0]==c);
+    if(!rows.length)return"";
+    return `<h2>${esc(CATS[c])}</h2><div class="grid">${rows.map(({d,i})=>{
+      const on=picked.has(i);
+      const link=d[4]?`<a href="https://www.amazon.de/s?k=${encodeURIComponent(d[4])}" target="_blank" rel="noopener">Auf Amazon ansehen</a>`:"";
+      return `<div class="item${on?" on":""}"><b>${esc(d[2])}</b><small>${esc(d[3])}</small><div class="meta"><span class="tier">ca. ${euro(P[i])}</span>${link}</div><button type="button" class="heart" data-i="${i}" aria-pressed="${on}" aria-label="${esc(d[2])} ${on?"abwählen":"auswählen"}">${heart}</button></div>`}).join("")}</div>`}).join("");
+  document.getElementById("list").innerHTML=html||`<p class="empty">${only?"Du hast noch nichts ausgewählt. Tipp auf ein Herz, um einen Wunsch zu markieren.":"Für diese Auswahl gibt es keine Ideen. Probier einen anderen Filter."}</p>`;
+  const n=picked.size;
+  document.getElementById("count").textContent=n?`${n} ${n==1?"Wunsch":"Wünsche"} · zusammen ca. ${euro(total())}`:"Noch nichts ausgewählt";
+  document.getElementById("only").textContent=only?"Alle zeigen":"Nur Auswahl zeigen";
+};
+const text=()=>{
+  const lines=[...picked].sort((a,b)=>a-b).filter(i=>D[i]).map(i=>`• ${D[i][2]} (ca. ${euro(P[i])})`);
+  return lines.length?`Meine Weihnachtswünsche 🎄\n${lines.join("\n")}\n\nZusammen ca. ${euro(total())}`:"Noch nichts ausgewählt.";
+};
+document.addEventListener("click",e=>{
+  const h=e.target.closest(".heart"),c=e.target.closest("[data-c]"),t=e.target.closest("[data-t]");
+  if(h){const i=+h.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);save();draw();push();const nb=document.querySelector(`.heart[data-i="${i}"]`);if(nb)nb.focus({preventScroll:true});}
+  else if(c){cat=c.dataset.c;draw();}
+  else if(t){tier=t.dataset.t;draw();}
+});
+document.getElementById("only").addEventListener("click",()=>{only=!only;draw();});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const b=document.getElementById("copy"),p=document.getElementById("panel"),o=document.getElementById("out");
+  o.value=text();
+  try{await navigator.clipboard.writeText(o.value);b.textContent="Kopiert!";p.hidden=true;setTimeout(()=>b.textContent="Kopieren",1800);}
+  catch(err){p.hidden=false;o.focus();o.select();b.textContent="Text unten markieren";}
+});
+// Baubles
+const svg=document.getElementById("baubles");
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const cols=[["#f4c84e","#b8860b"],["#ffffff","#d9c7ca"],["#1f7a52","#0b3d27"],["#ff5a6e","#a10f27"],["#f4c84e","#b8860b"]];
+let g='<defs>'+cols.map((c,k)=>`<radialGradient id="g${k}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`).join("")+'</defs>';
+for(let i=0;i<60;i++)g+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*190).toFixed(0)}" r="${(1+rnd()*2).toFixed(1)}" fill="#fff" opacity="${(.25+rnd()*.4).toFixed(2)}"/>`;
+for(let i=0;i<13;i++){
+  const x=40+i*92+rnd()*30,len=30+rnd()*90,r=16+rnd()*18,k=i%cols.length,y=len+r;
+  g+=`<line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="#ffd7dd" stroke-opacity=".6" stroke-width="1.5"/>`;
+  g+=`<rect x="${x-6}" y="${len-4}" width="12" height="8" rx="2" fill="#e7c25a"/>`;
+  g+=`<ellipse cx="${x+3}" cy="${y+r+6}" rx="${r*.8}" ry="3" fill="#000" opacity=".12"/>`;
+  g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#g${k})"/>`;
+  g+=`<path d="M${x-r+3} ${y} Q${x} ${y+r*.45} ${x+r-3} ${y}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
+  g+=`<circle cx="${x-r*.38}" cy="${y-r*.4}" r="${r*.18}" fill="#fff" opacity=".7"/>`;
+}
+svg.innerHTML=g;
+draw();
+function push(){}
+document.getElementById("status").textContent="Deine Auswahl bleibt in diesem Browser gespeichert.";
+document.getElementById("wa").addEventListener("click",()=>{location.href="https://wa.me/?text="+encodeURIComponent(text());});
+}
+</script>
+</body>
+</html>
